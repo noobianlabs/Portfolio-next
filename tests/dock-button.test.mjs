@@ -50,3 +50,13 @@ test('rendered restore button safely exposes the window title', () => {
   assert.match(markup, /<button\b[^>]*aria-label="Restore &lt;Draft&gt; &amp; Notes \(Notes\)"/);
   assert.doesNotMatch(markup, /<Draft>/);
 });
+
+test('minimized button forwards its input modality to the restore handler', () => {
+  const inputs = [];
+  const button = ctx.module.exports.DockItemMinimizedApplication({
+    config, title: 'Draft', onClick(event) { inputs.push(event?.detail); },
+  }).props.children;
+  button.props.onClick({ detail: 0 });
+  button.props.onClick({ detail: 1 });
+  assert.deepEqual(inputs, [0, 1]);
+});

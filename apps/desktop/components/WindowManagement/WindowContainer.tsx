@@ -601,7 +601,7 @@ export default function WindowContainer(props: { window: Window, WindowApp: Wind
   };
 
   return (
-    <div style={style} data-window-root="true">
+    <div id={`desktop-window-${window.id}`} style={style} data-window-root="true" tabIndex={-1} role="group" aria-label={window.title || window.application.config().displayName}>
       <div className={styles.container}>
         {!window.focused && <div onPointerDown={focus} className={styles['focus-layer']}></div>}
         {window.focused && <Resizable
