@@ -40,29 +40,35 @@ type DockItem = ApplicationDockItem | MinimizedApplicationDockItem | SeparatorDo
 
 function DockItemViewApplication(item: ApplicationDockItem) {
   return (<>
-    <button className={styles['dock-application']} onClick={() => item.onClick()} data-tooltip={item.config.displayName}>
+    <button className={styles['dock-application']} onClick={() => item.onClick()} aria-label={item.config.displayName} data-tooltip={item.config.displayName}>
       <img
         className={styles['dock-app-image']}
         src={item.config.appIcon.src}
-        alt={item.config.appIcon.alt}
+        alt=""
         width={64}
         height={64}
         draggable={false}
       />
       <div className={[styles.status, item.active ? styles.active : styles.inactive].join(' ')}>
-        {item.active ? <img draggable={false} className={styles['dock-app-active-image']} src={ActiveIcon} /> : <></>}
+        {item.active ? <img draggable={false} className={styles['dock-app-active-image']} src={ActiveIcon} alt="" /> : <></>}
       </div>
     </button>
   </>)
 }
 
 function DockItemMinimizedApplication(item: MinimizedApplicationDockItem) {
+  const appName = item.config.displayName;
+  const windowTitle = item.title.trim();
+  const restoreLabel = windowTitle && windowTitle !== appName
+    ? `Restore ${windowTitle} (${appName})`
+    : `Restore ${appName}`;
+
   return (<>
-    <button className={styles['dock-application']} onClick={() => item.onClick()} data-tooltip={item.config.displayName}>
+    <button className={styles['dock-application']} onClick={() => item.onClick()} aria-label={restoreLabel} data-tooltip={item.config.displayName}>
       <img
         className={styles['dock-app-image']}
         src={item.config.appIcon.src}
-        alt={item.config.appIcon.alt}
+        alt=""
         width={64}
         height={64}
         draggable={false}
