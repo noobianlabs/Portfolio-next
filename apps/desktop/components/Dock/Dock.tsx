@@ -74,7 +74,7 @@ function DockItemMinimizedApplication(item: MinimizedApplicationDockItem) {
     : `Restore ${appName}`;
 
   return (<>
-    <button className={styles['dock-application']} onClick={item.onClick} aria-label={restoreLabel} data-tooltip={item.config.displayName}>
+    <button className={styles['dock-application']} onClick={item.onClick} aria-label={restoreLabel} data-tooltip={windowTitle || appName}>
       <img
         className={styles['dock-app-image']}
         src={item.config.appIcon.src}

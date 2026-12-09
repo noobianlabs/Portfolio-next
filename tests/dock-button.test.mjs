@@ -60,3 +60,10 @@ test('minimized button forwards its input modality to the restore handler', () =
   button.props.onClick({ detail: 1 });
   assert.deepEqual(inputs, [0, 1]);
 });
+
+test('Dock hover labels distinguish two minimized windows from the same app', () => {
+  const render = ctx.module.exports.DockItemMinimizedApplication;
+  assert.equal(check(render, { title: ' Draft ' }, 'Restore Draft (Notes)').props['data-tooltip'], 'Draft');
+  assert.equal(check(render, { title: 'Outline' }, 'Restore Outline (Notes)').props['data-tooltip'], 'Outline');
+  assert.equal(check(render, { title: '  ' }, 'Restore Notes').props['data-tooltip'], 'Notes');
+});
