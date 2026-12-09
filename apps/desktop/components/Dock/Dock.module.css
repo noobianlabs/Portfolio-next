@@ -69,3 +69,31 @@
   border-left: 1px solid black;
   margin: 7px;
 }
+@media (max-width: 1200px) {
+  .dockContainer {
+    box-sizing: border-box;
+    max-inline-size: calc(100% - 8px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .dock-application,
+  .separator {
+    flex-shrink: 0;
+  }
+
+  /* Keep the label inside the scroller at narrow widths. */
+  .dock-application:hover::after,
+  .dock-application.hovered::after {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    transform: none;
+    background: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
