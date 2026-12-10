@@ -252,3 +252,19 @@ test('project links keep exact fragments and visible titles without font-depende
     assertDecorativeVector(link);
   });
 });
+
+test('each project names its source links when read outside the card', () => {
+  const html = renderReadingPage();
+  const titles = ['Habibi Tech', 'CVS Health', 'For Our Liberation', 'IBM Maximo', 'Sudanese Resistance Front', 'Interactive portfolio'];
+  const articles = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.equal(articles.length, titles.length);
+  articles.forEach(([, article], i) => {
+    const destinations = [...article.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
+    const primary = destinations[0];
+    const background = destinations.find(link => link.includes('Public source &amp; background'));
+    for (const link of [primary, background]) {
+      assert.ok(link, 'primary and background links remain available');
+      assert.ok(link.includes(' for ' + titles[i] + ' (opens in a new tab)'), 'the screen-reader text identifies ' + titles[i]);
+    }
+  });
+});

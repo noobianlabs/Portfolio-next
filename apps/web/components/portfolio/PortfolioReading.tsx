@@ -34,8 +34,8 @@ function DecorativeArrow({ down = false }: { down?: boolean }) {
   );
 }
 
-function ExternalLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children} <span aria-hidden="true"><DecorativeArrow /></span><span className={styles.srOnly}> (opens in a new tab)</span></a>;
+function ExternalLink({ href, children, className, context }: { href: string; children: ReactNode; className?: string; context?: string }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children} <span aria-hidden="true"><DecorativeArrow /></span><span className={styles.srOnly}>{`${context ? ` for ${context}` : ""} (opens in a new tab)`}</span></a>;
 }
 
 export default function PortfolioReading() {
@@ -132,7 +132,7 @@ export default function PortfolioReading() {
                 <div className={styles.projectIdentity}>
                   <div className={styles.projectMeta}><span>{String(index + 1).padStart(2, '0')}</span><span>{project.category}</span></div>
                   <h3 id={`${project.id}-heading`}><a className={styles.projectTitleLink} href={`#${project.id}`} onClick={reopenCurrentHash}>{project.title} <span className={styles.projectLinkMark} aria-hidden="true"><DecorativeArrow down /></span></a></h3>
-                  <p className={styles.workType}><span>{project.status}</span><ExternalLink href={project.source}>{project.sourceLabel || 'Source notes'}</ExternalLink></p>
+                  <p className={styles.workType}><span>{project.status}</span><ExternalLink href={project.source} context={project.noteTitle}>{project.sourceLabel || 'Source notes'}</ExternalLink></p>
                 </div>
                 <div className={styles.projectBody}>
                   <p>{project.summary}</p>
@@ -143,7 +143,7 @@ export default function PortfolioReading() {
                       <p className={styles.noteRole}>{project.role}</p>
                       {project.notes.map(note => <p key={note}>{note}</p>)}
                       {project.extraSource && <p><ExternalLink href={project.extraSource.href}>{project.extraSource.label}</ExternalLink></p>}
-                      <ExternalLink href={project.source} className={styles.sourceLink}>Public source &amp; background</ExternalLink>
+                      <ExternalLink href={project.source} className={styles.sourceLink} context={project.noteTitle}>Public source &amp; background</ExternalLink>
                     </div>
                   </details>
                 </div>
