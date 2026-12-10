@@ -185,6 +185,7 @@ export function FolderView(props: FolderViewProps) {
     const files = localFiles.current;
     window.addEventListener('pointermove', onFileDraggingMove);
     window.addEventListener('pointerup', onFileDraggingUp);
+    window.addEventListener('pointercancel', onFileDraggingUp);
 
     const selectedFiles: FolderIconEntry[] = [];
 
@@ -289,6 +290,7 @@ export function FolderView(props: FolderViewProps) {
   function onFileDraggingUp(evt: PointerEvent) {
     window.removeEventListener('pointermove', onFileDraggingMove);
     window.removeEventListener('pointerup', onFileDraggingUp);
+    window.removeEventListener('pointercancel', onFileDraggingUp);
 
     const coords = fileDraggingCurrentNode.current?.getBoundingClientRect();
     const origin = fileDraggingFolderOrigin.current;
@@ -313,8 +315,9 @@ export function FolderView(props: FolderViewProps) {
         })
       }
 
-      const dropEventLeave = new CustomEvent(FileSystemItemDragDrop, { detail: data, bubbles: false });
-      fileDraggingCurrentNode.current.dispatchEvent(dropEventLeave);
+      const eventType = evt.type === 'pointercancel' ? FileSystemItemDragLeave : FileSystemItemDragDrop;
+      const event = new CustomEvent(eventType, { detail: data, bubbles: false });
+      fileDraggingCurrentNode.current.dispatchEvent(event);
     }
 
     fileDraggingSession.current?.drop(evt.clientX, evt.clientY);
