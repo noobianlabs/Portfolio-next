@@ -253,7 +253,10 @@ export function FolderView(props: FolderViewProps) {
         } 
       }
 
-      if (!dropPoint) { 
+      if (!dropPoint) {
+        fileDraggingCurrentNode.current?.dispatchEvent(
+          new CustomEvent(FileSystemItemDragLeave, { detail: data, bubbles: false })
+        );
         fileDraggingCurrentNode.current = null;
         return;
       }
@@ -290,15 +293,10 @@ export function FolderView(props: FolderViewProps) {
     const coords = fileDraggingCurrentNode.current?.getBoundingClientRect();
     const origin = fileDraggingFolderOrigin.current;
 
-    if (!origin || !coords) {   
-      fileDraggingSession.current?.drop(evt.clientX, evt.clientY);
-      return;
-    }
-
     // 1. get the offset for each file from the original position
     // 2. get the local position within the other folder view
     // 3. apply the offset to the local position
-    if (fileDraggingCurrentNode.current) {
+    if (origin && coords && fileDraggingCurrentNode.current) {
       const data: FileSystemItemDragData = {
         nodes: fileDraggingSelection.current.map(folderIcon => {
           const offset = {
