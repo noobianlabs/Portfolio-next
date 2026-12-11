@@ -287,3 +287,10 @@ test('the reader links to the public Extendo review sample without embedding med
   assert.match(sample, /Read the Extendo pull request and demo notes/);
   assert.doesNotMatch(sample, /<(?:iframe|video)|akhbot|chatgpt\.site/i);
 });
+
+test('the print stylesheet spells out the Extendo work sample URL', () => {
+  const css = readFileSync(new URL('../apps/web/styles/Portfolio.module.css', import.meta.url), 'utf8');
+  const print = css.split('@media print {')[1] ?? '';
+  assert.match(print, /:global\(#extendo-work-sample\)\s+a\[href\^="https:\/\/"\]::after[^{}]*\{[^{}]*content:[^;]*attr\(href\)/,
+    'the paper reader must provide the public PR URL, not only its link label');
+});
