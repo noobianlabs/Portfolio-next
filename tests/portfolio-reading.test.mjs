@@ -316,3 +316,13 @@ test('the Sudanese Resistance Front project links to the farmer-led We Must Plan
   assert.match(visible, /href="https:\/\/chuffed\.org\/fundraiser\/sudaneseresistancefront"[^>]*>We Must Plant campaign/);
   assert.match(project, /href="https:\/\/chuffed\.org\/fundraiser\/sudaneseresistancefront"[^>]*>We Must Plant campaign/);
 });
+
+test('the introduction treats organizing as core work and the About section points to its evidence', () => {
+  const html = renderReadingPage();
+  assert.match(html, /I’m Abdullah, a community organizer, software engineer, and developer advocate/);
+  const about = /<section\b[^>]*\bid="about"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1] || '';
+  assert.match(about, /Community organizing is central to my work/);
+  assert.doesNotMatch(about, /Beyond the code/);
+  assert.match(about, /href="#sudanese-resistance-front"[^>]*>Sudanese Resistance Front/);
+  assert.match(about, /href="#for-our-liberation"[^>]*>For Our Liberation/);
+});

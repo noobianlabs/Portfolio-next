@@ -103,7 +103,7 @@ export default function PortfolioReading() {
           <div>
             <p className={styles.eyebrow}>SOFTWARE · COMMUNITY · PRACTICE</p>
             <h1 id="portfolio-heading">People <span>&gt;</span> profit.</h1>
-            <p className={styles.lede}>I’m Abdullah, a software engineer and developer advocate working where technology meets collective possibility.</p>
+            <p className={styles.lede}>I’m Abdullah, a community organizer, software engineer, and developer advocate based in Brooklyn. I build tools that help people do their work together.</p>
           </div>
           <div className={styles.indexCard}>
             <span className={styles.eyebrow}>ON THIS DESK</span>
@@ -154,9 +154,9 @@ export default function PortfolioReading() {
           <p className={styles.eyebrow}>02 / ABOUT</p>
           <h2 id="about-heading">Build useful things.<br />Share what you learn.</h2>
           <div className={styles.aboutCopy}>
-            <p>My work connects software engineering, machine learning, and community organizing. I care about how people understand technology, shape it together, and put it to use.</p>
+            <p>Community organizing is central to my work. It shapes what I build and what I ask of technology: can people understand it, shape it together, and put it to use on their own terms?</p>
             <p>I studied computer science at Brooklyn College, CUNY, graduating in 2023. My experience includes data science at IBM, software engineering at CVS Health, and developer advocacy at Habibi Tech.</p>
-            <p>Beyond the code, I’ve organized with We Are STEM and For Our Liberation, and contributed to community-led initiatives including the Sudanese Resistance Front, Awlad Al Neel, and People &gt; Profit.</p>
+            <p>I’ve organized with We Are STEM and <a href="#for-our-liberation" onClick={reopenCurrentHash}>For Our Liberation</a>, and contributed to community-led initiatives including the <a href="#sudanese-resistance-front" onClick={reopenCurrentHash}>Sudanese Resistance Front</a>, Awlad Al Neel, and People &gt; Profit.</p>
             <p id="extendo-work-sample">
               <strong>Open-source work sample:</strong> Extendo lets you review an AI worker’s changes before merging and revisit the same review afterward.{' '}
               <ExternalLink href="https://github.com/noobianlabs/extendo/pull/7">Read the Extendo pull request and demo notes</ExternalLink>.
