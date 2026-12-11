@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
-import { embeddedContext, mountPortfolioBridge, matchesProjectFilter, projectFromHash } from './discovery.mjs';
+import { embeddedContext, filterForLinkedProject, mountPortfolioBridge, matchesProjectFilter, projectFromHash } from './discovery.mjs';
 import { publicProjects } from './projects';
 import type { ProjectFilter } from './projects';
 import styles from '../../styles/Portfolio.module.css';
@@ -51,8 +51,8 @@ export default function PortfolioReading() {
   const revealHash = useCallback(() => {
     const project = projectFromHash(window.location.hash, publicProjects);
     if (!project) return;
-    // A direct project link wins over an earlier category selection.
-    setFilter('all');
+    // Reset only when the selected category would hide the link's destination.
+    setFilter(current => filterForLinkedProject(project, current));
     setReveal({ id: project.id });
   }, []);
 
@@ -70,7 +70,7 @@ export default function PortfolioReading() {
 
   useEffect(() => {
     if (!revealTarget) return;
-    // Wait until React has restored the unfiltered article before focusing it.
+    // Wait until React has made the linked article visible before focusing it.
     const article = root.current?.querySelectorAll<HTMLElement>('article[data-project-group]');
     const card = Array.from(article || []).find(item => item.id === revealTarget.id);
     if (!card) return;

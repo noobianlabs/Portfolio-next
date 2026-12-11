@@ -16,6 +16,16 @@ export function matchesProjectFilter(project, filter) {
 }
 
 /**
+ * @template {string} F
+ * @param {{group: string}} project
+ * @param {F} filter
+ * @returns {F | 'all'}
+ */
+export function filterForLinkedProject(project, filter) {
+  return matchesProjectFilter(project, filter) ? filter : 'all';
+}
+
+/**
  * Only the same-origin room may receive readiness and Escape messages.
  * @param {{href: string, parentHref: string | null, isFramed: boolean}} input
  */

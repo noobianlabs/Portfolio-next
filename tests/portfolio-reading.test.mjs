@@ -27,6 +27,17 @@ test('filters retain every project by default and select only the requested publ
   assert.deepEqual(projects.filter(project => behavior.matchesProjectFilter(project, 'community')), [projects[0]]);
 });
 
+test('opening project notes preserves a compatible filter and resets one that hides the linked project', () => {
+  const { filterForLinkedProject } = behavior;
+  assert.equal(filterForLinkedProject(projects[0], 'community'), 'community');
+  assert.equal(filterForLinkedProject(projects[1], 'engineering'), 'engineering');
+  assert.equal(filterForLinkedProject(projects[0], 'engineering'), 'all');
+  assert.equal(filterForLinkedProject(projects[1], 'community'), 'all');
+  assert.equal(filterForLinkedProject(projects[0], 'all'), 'all');
+  const ui = readFileSync(new URL('../apps/web/components/portfolio/PortfolioReading.tsx', import.meta.url), 'utf8');
+  assert.match(ui, /setFilter\(current => filterForLinkedProject\(project, current\)\)/);
+});
+
 test('embedded context requires the expected same-origin host and unique nonempty attempt token', () => {
   assert.equal(typeof behavior.embeddedContext, 'function', 'the embedded context verifier is implemented');
   const valid = {
