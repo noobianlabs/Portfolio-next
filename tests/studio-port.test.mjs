@@ -335,3 +335,12 @@ test('Escape closes only an active room session for the current iframe load atte
   receive(closeMessage());
   assert.equal(closed, 1, 'repeated messages after closure must be ignored');
 });
+
+test('phone readers can open the HTML portfolio without keyboard focus or the room iframe', async () => {
+  const styles = await readFile(path.join(root, 'apps/web/styles/Studio.module.css'), 'utf8');
+  const phone = styles.split('@media (max-width: 600px)')[1] || '';
+  const fallback = /\.readingLink\s*\{([^}]+)\}/.exec(phone)?.[1] || '';
+  assert.match(fallback, /position:\s*static/, 'the link needs its own space outside the iframe');
+  assert.match(fallback, /transform:\s*none/, 'the unfocused link must remain on screen');
+  assert.match(fallback, /min-height:\s*44px/, 'phone readers need a tappable target');
+});

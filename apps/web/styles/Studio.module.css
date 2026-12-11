@@ -46,3 +46,37 @@
 .noScript a {
   color: #f0c585;
 }
+
+@media (max-width: 600px) {
+  .studio {
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    box-sizing: border-box;
+  }
+
+  .readingLink {
+    position: static;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    transform: none;
+    border-radius: 0;
+    box-sizing: border-box;
+    font-size: 14px;
+    text-align: center;
+    text-underline-offset: 3px;
+  }
+
+  .readingLink:focus {
+    transform: none;
+    outline-offset: -4px;
+  }
+
+  .room {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+  }
+}
