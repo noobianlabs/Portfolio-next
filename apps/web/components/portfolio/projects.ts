@@ -103,8 +103,12 @@ export const publicProjects: readonly PublicProject[] = [
     role: 'Advocacy & community-led technology',
     notes: [
       'My involvement with the Sudanese Resistance Front and Awlad Al Neel connects political advocacy with community-led technology, supporting grassroots organizing and underrepresented voices.',
-      'This entry reflects the community work described in my public portfolio.',
+      'The front has supported We Must Plant, a campaign led by the Gezira and Managil Farmers Alliance to restore food production in Sudan.',
     ],
+    extraSource: {
+      href: 'https://chuffed.org/fundraiser/sudaneseresistancefront',
+      label: 'We Must Plant campaign',
+    },
   },
   {
     id: 'interactive-portfolio',

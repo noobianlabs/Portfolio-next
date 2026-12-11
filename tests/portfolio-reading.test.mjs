@@ -106,6 +106,7 @@ test('SSR exposes exactly the six public projects, native disclosure notes, and 
     'https://github.com/noobianlabs/Portfolio-next',
     'https://github.com/noobianlabs',
     'https://github.com/noobianlabs/extendo/pull/7',
+    'https://chuffed.org/fundraiser/sudaneseresistancefront',
     'https://desktop-production-33b7.up.railway.app/',
   ]);
   const externalLinks = Array.from(html.matchAll(/href="(https?:[^"]+)"/g), match => match[1]);
@@ -232,7 +233,7 @@ function assertDecorativeVector(anchor) {
 test('external links retain labels and destinations with font-independent decorative arrows', () => {
   const html = renderReadingPage();
   const links = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
-  assert.equal(links.length, 18);
+  assert.equal(links.length, 19);
   for (const link of links) {
     assert.match(link, /href="https:\/\/[^"]+"/);
     assert.match(link, /rel="noopener noreferrer"/);
@@ -293,4 +294,12 @@ test('the print stylesheet spells out the Extendo work sample URL', () => {
   const print = css.split('@media print {')[1] ?? '';
   assert.match(print, /:global\(#extendo-work-sample\)\s+a\[href\^="https:\/\/"\]::after[^{}]*\{[^{}]*content:[^;]*attr\(href\)/,
     'the paper reader must provide the public PR URL, not only its link label');
+});
+
+test('the Sudanese Resistance Front project links to the farmer-led We Must Plant campaign', () => {
+  const html = renderReadingPage();
+  const project = /<article\b[^>]*id="sudanese-resistance-front"[^>]*>([\s\S]*?)<\/article>/.exec(html)?.[1];
+  assert.ok(project, 'the project card remains in the public reading view');
+  assert.match(project, /Gezira and Managil Farmers Alliance/);
+  assert.match(project, /href="https:\/\/chuffed\.org\/fundraiser\/sudaneseresistancefront"[^>]*>We Must Plant campaign/);
 });
