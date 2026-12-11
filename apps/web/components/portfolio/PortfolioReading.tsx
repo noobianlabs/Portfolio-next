@@ -118,7 +118,7 @@ export default function PortfolioReading() {
           <div className={styles.sectionHeading}>
             <p className={styles.eyebrow}>01 / SELECTED WORK</p>
             <h2 id="projects-heading">From ideas<br /> to practice.</h2>
-            <p className={styles.workGuide}>Engineering, advocacy, and community work. Open a project for its scope, contribution, and public sources.</p>
+            <p className={styles.workGuide}>Engineering, advocacy, and community work. Source links are on each card. Open the project notes for scope and contribution.</p>
           </div>
           <div className={styles.projects}>
             <div id="project-filters" className={styles.filters} hidden={!enhanced}>
@@ -142,8 +142,7 @@ export default function PortfolioReading() {
                     <div className={styles.projectNoteContent}>
                       <p className={styles.noteRole}>{project.role}</p>
                       {project.notes.map(note => <p key={note}>{note}</p>)}
-                      {project.extraSource && <p><ExternalLink href={project.extraSource.href}>{project.extraSource.label}</ExternalLink></p>}
-                      <ExternalLink href={project.source} className={styles.sourceLink} context={project.noteTitle}>Public source &amp; background</ExternalLink>
+                      {project.extraSource && <p><ExternalLink href={project.extraSource.href} context={project.noteTitle}>{project.extraSource.label}</ExternalLink></p>}
                     </div>
                   </details>
                 </div>

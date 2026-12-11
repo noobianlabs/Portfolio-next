@@ -105,7 +105,7 @@ test('SSR exposes exactly the six public projects, native disclosure notes, and 
   assert.match(html, /id="project-filters"[^>]*hidden=""/);
   assert.match(html, /Proof of concept/);
   assert.match(html, /Prototype contributions/);
-  assert.match(html, /Public source/);
+  assert.match(html, /Source links are on each card/);
   const allowedExternalSources = new Set([
     'https://github.com/noobianlabs/Portfolio-next/blob/main/apps/desktop/content/experience/habibi-tech.md',
     'https://github.com/noobianlabs/Portfolio-next/blob/main/apps/desktop/content/experience/cvs-health.md',
@@ -244,7 +244,7 @@ function assertDecorativeVector(anchor) {
 test('external links retain labels and destinations with font-independent decorative arrows', () => {
   const html = renderReadingPage();
   const links = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
-  assert.equal(links.length, 19);
+  assert.equal(links.length, 13);
   for (const link of links) {
     assert.match(link, /href="https:\/\/[^"]+"/);
     assert.match(link, /rel="noopener noreferrer"/);
@@ -266,17 +266,17 @@ test('project links keep exact fragments and visible titles without font-depende
   });
 });
 
-test('each project names its source links when read outside the card', () => {
+test('each distinct source has one keyboard stop per project and names its project', () => {
   const html = renderReadingPage();
   const titles = ['Habibi Tech', 'CVS Health', 'For Our Liberation', 'IBM Maximo', 'Sudanese Resistance Front', 'Interactive portfolio'];
+  const expectedCounts = [1, 1, 2, 1, 2, 2];
   const articles = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
   assert.equal(articles.length, titles.length);
   articles.forEach(([, article], i) => {
-    const destinations = [...article.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
-    const primary = destinations[0];
-    const background = destinations.find(link => link.includes('Public source &amp; background'));
-    for (const link of [primary, background]) {
-      assert.ok(link, 'primary and background links remain available');
+    const links = [...article.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)];
+    assert.equal(links.length, expectedCounts[i]);
+    assert.equal(new Set(links.map(link => link[1])).size, links.length, 'source destinations must not repeat inside a card');
+    for (const [link] of links) {
       assert.ok(link.includes(' for ' + titles[i] + ' (opens in a new tab)'), 'the screen-reader text identifies ' + titles[i]);
     }
   });
