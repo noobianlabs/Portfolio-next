@@ -75,3 +75,15 @@ export function mountPortfolioBridge({ page, window }) {
     },
   };
 }
+
+// Sections after the initially hidden filters can move during hydration.
+// Do not rewrite Back/Forward restoration, reloaded scroll, or project notes.
+export function initialReadingAnchor(hash, navigationType) {
+  if (navigationType !== 'navigate') return null
+  return hash === '#about' || hash === '#extendo-work-sample' ? hash.slice(1) : null
+}
+export function shouldRealignReadingAnchor(current, previousDestination, destination) {
+  if (![current, previousDestination, destination].every(Number.isFinite)) return false
+  if (Math.abs(previousDestination - destination) <= 2 || Math.abs(current - destination) <= 2) return false
+  return current === 0 || Math.abs(current - previousDestination) <= 2
+}

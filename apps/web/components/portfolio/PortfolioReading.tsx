@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
-import { embeddedContext, filterForLinkedProject, mountPortfolioBridge, matchesProjectFilter, projectFromHash } from './discovery.mjs';
+import { embeddedContext, filterForLinkedProject, initialReadingAnchor, mountPortfolioBridge, matchesProjectFilter, projectFromHash, shouldRealignReadingAnchor } from './discovery.mjs';
 import { publicProjects } from './projects';
 import type { ProjectFilter } from './projects';
 import styles from '../../styles/Portfolio.module.css';
@@ -47,6 +47,43 @@ export default function PortfolioReading() {
   const hash = useSyncExternalStore(subscribeHash, getHashSnapshot, getServerHashSnapshot);
   const initialProject = projectFromHash(hash, publicProjects);
   const revealTarget = reveal ?? initialProject;
+
+  const initialAnchor = useRef<{ hash: string; target: HTMLElement; destination: number } | null>(null);
+  useLayoutEffect(() => {
+    const page = root.current;
+    if (!page || embedded) return;
+    // Clamp the browser's original scroll destination to this reader's scroll range.
+    const destinationOf = (target: HTMLElement) => {
+      const padding = parseFloat(getComputedStyle(page).scrollPaddingTop) || 0;
+      const top = target.getBoundingClientRect().top - page.getBoundingClientRect().top;
+      return Math.max(0, Math.min(page.scrollHeight - page.clientHeight, page.scrollTop + top - padding));
+    };
+    if (!enhanced) {
+      const navigation = window.performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      const id = initialReadingAnchor(window.location.hash, navigation?.type);
+      const target = id ? page.querySelector<HTMLElement>(`#${id}`) : null;
+      if (!target) return;
+      const controller = new AbortController();
+      const entry = { hash: window.location.hash, target, destination: destinationOf(target) };
+      initialAnchor.current = entry;
+      const cancel = () => { if (initialAnchor.current === entry) initialAnchor.current = null; controller.abort(); };
+      for (const event of ['pointerdown', 'keydown', 'touchstart', 'wheel', 'hashchange', 'popstate']) {
+        window.addEventListener(event, cancel, { capture: true, passive: true, signal: controller.signal });
+      }
+      return () => {
+        // This cleanup also runs just before the enhanced layout effect, which
+        // consumes the snapshot synchronously. Remove the listeners, not the snapshot.
+        controller.abort();
+      };
+    }
+    const entry = initialAnchor.current;
+    initialAnchor.current = null;
+    if (!entry || window.location.hash !== entry.hash) return;
+    const destination = destinationOf(entry.target);
+    if (shouldRealignReadingAnchor(page.scrollTop, entry.destination, destination)) {
+      page.scrollTo({ top: destination, behavior: 'instant' });
+    }
+  }, [embedded, enhanced]);
 
   const revealHash = useCallback(() => {
     const project = projectFromHash(window.location.hash, publicProjects);

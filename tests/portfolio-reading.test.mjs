@@ -336,3 +336,32 @@ test('the For Our Liberation card distinguishes my role record from a public lis
   assert.match(project, /href="https:\/\/www\.thewordischange\.com\/events\/black-august-community-town-hall-with-for-our-liberation"[^>]*>Brooklyn town hall listing \(2024\)/);
   assert.doesNotMatch(project, /I (?:led|organized|coordinated|spoke at|attended) the town hall/);
 });
+
+test('native section links do not start a smooth scroll toward the pre-hydration position', () => {
+  const css = readFileSync(new URL('../apps/web/styles/Portfolio.module.css', import.meta.url), 'utf8');
+  const page = /\.page\s*\{([^}]+)\}/.exec(css)?.[1] || '';
+  assert.match(page, /(?:^|[;\s])scroll-behavior:\s*auto\s*;/);
+  assert.doesNotMatch(page, /(?:^|[;\s])scroll-behavior:\s*smooth\s*;/);
+  const ui = readFileSync(new URL('../apps/web/components/portfolio/PortfolioReading.tsx', import.meta.url), 'utf8');
+  assert.match(ui, /scrollIntoView\(\{ behavior: window\.matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches \? 'auto' : 'smooth'/);
+});
+
+test('initial fragment repair applies only to fresh About or work-sample links', () => {
+  assert.equal(behavior.initialReadingAnchor('#about', 'navigate'), 'about');
+  assert.equal(behavior.initialReadingAnchor('#extendo-work-sample', 'navigate'), 'extendo-work-sample');
+  for (const [hash, mode] of [['#about', 'back_forward'], ['#about', 'reload'], ['#about', undefined], ['#projects', 'navigate'], ['#for-our-liberation', 'navigate'], ['', 'navigate']]) {
+    assert.equal(behavior.initialReadingAnchor(hash, mode), null);
+  }
+});
+
+test('initial fragment repair only moves a reader at the old destination or not yet scrolled', () => {
+  const can = behavior.shouldRealignReadingAnchor;
+  for (const old of [3860, 3860.4, 0]) assert.equal(can(old, 3860, 4009), true);
+  for (const old of [3600, 4010, 3900]) assert.equal(can(old, 3860, 4009), false);
+  assert.equal(can(3860, 3860, 3860.4), false);
+  assert.equal(can(0, NaN, 4009), false);
+  const ui = readFileSync(new URL('../apps/web/components/portfolio/PortfolioReading.tsx', import.meta.url), 'utf8');
+  assert.match(ui, /initialReadingAnchor\(window\.location\.hash, navigation\?\.type\)/);
+  assert.match(ui, /if \(!entry \|\| window\.location\.hash !== entry\.hash\) return/);
+  assert.match(ui, /if \(initialAnchor\.current === entry\) initialAnchor\.current = null/);
+});

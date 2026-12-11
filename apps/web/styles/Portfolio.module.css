@@ -17,7 +17,8 @@
   height: 100%;
   overflow: auto;
   overscroll-behavior: contain;
-  scroll-behavior: smooth;
+  /* Native fragments must settle before hydrated filters change the layout. */
+  scroll-behavior: auto;
   scroll-padding-top: 88px;
   font: 16px/1.6 Arial, Helvetica, sans-serif;
   font-synthesis: none;
@@ -136,9 +137,6 @@
   .embedded .sectionHeading { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0 24px; }
   .embedded .sectionHeading .eyebrow { grid-column: 1 / -1; }
   .embedded .sectionHeading h2 { margin-bottom: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page { scroll-behavior: auto; }
 }
 
 @media print {
