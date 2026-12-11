@@ -155,8 +155,8 @@ export default function PortfolioReading() {
           <h2 id="about-heading">Build useful things.<br />Share what you learn.</h2>
           <div className={styles.aboutCopy}>
             <p>Community organizing is central to my work. It shapes what I build and what I ask of technology: can people understand it, shape it together, and put it to use on their own terms?</p>
-            <p>I studied computer science at Brooklyn College, CUNY, graduating in 2023. My experience includes data science at IBM, software engineering at CVS Health, and developer advocacy at Habibi Tech.</p>
             <p>I’ve organized with We Are STEM and <a href="#for-our-liberation" onClick={reopenCurrentHash}>For Our Liberation</a>, and contributed to community-led initiatives including the <a href="#sudanese-resistance-front" onClick={reopenCurrentHash}>Sudanese Resistance Front</a>, Awlad Al Neel, and People &gt; Profit.</p>
+            <p>I studied computer science at Brooklyn College, CUNY, graduating in 2023. My experience includes data science at IBM, software engineering at CVS Health, and developer advocacy at Habibi Tech.</p>
             <p id="extendo-work-sample">
               <strong>Open-source work sample:</strong> Extendo lets you review an AI worker’s changes before merging and revisit the same review afterward.{' '}
               <ExternalLink href="https://github.com/noobianlabs/extendo/pull/7">Read the Extendo pull request and demo notes</ExternalLink>.

@@ -110,7 +110,7 @@ test('SSR exposes exactly the six public projects, native disclosure notes, and 
     'https://github.com/noobianlabs/Portfolio-next/blob/main/apps/desktop/content/experience/habibi-tech.md',
     'https://github.com/noobianlabs/Portfolio-next/blob/main/apps/desktop/content/experience/cvs-health.md',
     'https://github.com/noobianlabs/Portfolio-next/blob/main/apps/desktop/content/experience/for-our-liberation.md',
-    'https://github.com/noobianlabs/Portfolio-next/blob/main/apps/desktop/applications/About/Projects.tsx#L232-L255',
+    'https://www.thewordischange.com/events/black-august-community-town-hall-with-for-our-liberation',
     'https://github.com/noobianlabs/Portfolio-next/blob/main/apps/desktop/content/experience/ibm-intern.md',
     'https://github.com/noobianlabs/Portfolio-next/blob/main/apps/desktop/applications/About/Projects.tsx#L284-L309',
     'https://github.com/noobianlabs/Portfolio-next/blob/main/README.md',
@@ -325,4 +325,14 @@ test('the introduction treats organizing as core work and the About section poin
   assert.doesNotMatch(about, /Beyond the code/);
   assert.match(about, /href="#sudanese-resistance-front"[^>]*>Sudanese Resistance Front/);
   assert.match(about, /href="#for-our-liberation"[^>]*>For Our Liberation/);
+  assert.ok(about.indexOf('href="#for-our-liberation"') < about.indexOf('I studied computer science'));
+});
+
+test('the For Our Liberation card distinguishes my role record from a public listing about the collective', () => {
+  const html = renderReadingPage();
+  const project = /<article\b[^>]*\bid="for-our-liberation"[^>]*>[\s\S]*?<\/article>/.exec(html)?.[0] || '';
+  assert.match(project, /href="https:\/\/github\.com\/noobianlabs\/Portfolio-next\/blob\/main\/apps\/desktop\/content\/experience\/for-our-liberation\.md"/);
+  assert.match(project, /The Word Is Change listed a 2024 Brooklyn town hall with the collective/);
+  assert.match(project, /href="https:\/\/www\.thewordischange\.com\/events\/black-august-community-town-hall-with-for-our-liberation"[^>]*>Brooklyn town hall listing \(2024\)/);
+  assert.doesNotMatch(project, /I (?:led|organized|coordinated|spoke at|attended) the town hall/);
 });

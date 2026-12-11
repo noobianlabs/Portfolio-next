@@ -67,11 +67,11 @@ export const publicProjects: readonly PublicProject[] = [
     role: 'Web development & community programs · 2021–2024',
     notes: [
       'I developed and maintained the organization’s website alongside mutual-aid work in Brooklyn.',
-      'The broader practice included skillshares, film screenings, discussions, and community programs. The public project record identifies Next.js and React as website tools.',
+      'The broader practice included skillshares, film screenings, discussions, and community programs. The Word Is Change listed a 2024 Brooklyn town hall with the collective, an example of its public programming.',
     ],
     extraSource: {
-      href: `${sourceRoot}apps/desktop/applications/About/Projects.tsx#L232-L255`,
-      label: 'Public website project record',
+      href: 'https://www.thewordischange.com/events/black-august-community-town-hall-with-for-our-liberation',
+      label: 'Brooklyn town hall listing (2024)',
     },
   },
   {
