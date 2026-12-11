@@ -97,17 +97,17 @@ export const publicProjects: readonly PublicProject[] = [
     title: 'Sudanese Resistance Front',
     noteTitle: 'Sudanese Resistance Front',
     status: 'Community practice',
-    source: `${sourceRoot}apps/desktop/applications/About/Projects.tsx#L284-L309`,
-    summary: 'Community-led technology and political advocacy with the Sudanese Resistance Front and Awlad Al Neel, supporting grassroots organizing and underrepresented voices.',
+    source: 'https://chuffed.org/fundraiser/sudaneseresistancefront',
+    sourceLabel: 'We Must Plant campaign',
+    summary: 'Organizing and community technology with SuRF and Awlad Al Neel. SuRF supported We Must Plant, a campaign led by the Gezira and Managil Farmers Alliance to restore food production in Sudan.',
     tags: 'Community technology · Human rights',
     role: 'Advocacy & community-led technology',
     notes: [
       'My involvement with the Sudanese Resistance Front and Awlad Al Neel connects political advocacy with community-led technology, supporting grassroots organizing and underrepresented voices.',
-      'The front has supported We Must Plant, a campaign led by the Gezira and Managil Farmers Alliance to restore food production in Sudan.',
     ],
     extraSource: {
-      href: 'https://chuffed.org/fundraiser/sudaneseresistancefront',
-      label: 'We Must Plant campaign',
+      href: `${sourceRoot}apps/desktop/applications/About/Projects.tsx#L284-L309`,
+      label: 'Public portfolio project record',
     },
   },
   {

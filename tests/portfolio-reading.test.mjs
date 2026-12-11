@@ -300,6 +300,8 @@ test('the Sudanese Resistance Front project links to the farmer-led We Must Plan
   const html = renderReadingPage();
   const project = /<article\b[^>]*id="sudanese-resistance-front"[^>]*>([\s\S]*?)<\/article>/.exec(html)?.[1];
   assert.ok(project, 'the project card remains in the public reading view');
-  assert.match(project, /Gezira and Managil Farmers Alliance/);
+  const visible = project.split('<details')[0];
+  assert.match(visible, /Gezira and Managil Farmers Alliance/);
+  assert.match(visible, /href="https:\/\/chuffed\.org\/fundraiser\/sudaneseresistancefront"[^>]*>We Must Plant campaign/);
   assert.match(project, /href="https:\/\/chuffed\.org\/fundraiser\/sudaneseresistancefront"[^>]*>We Must Plant campaign/);
 });
