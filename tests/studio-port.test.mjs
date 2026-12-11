@@ -344,3 +344,8 @@ test('phone readers can open the HTML portfolio without keyboard focus or the ro
   assert.match(fallback, /transform:\s*none/, 'the unfocused link must remain on screen');
   assert.match(fallback, /min-height:\s*44px/, 'phone readers need a tappable target');
 });
+
+test('short landscape phone viewports use the visible reading fallback too', async () => {
+  const styles = await readFile(path.join(root, 'apps/web/styles/Studio.module.css'), 'utf8');
+  assert.match(styles, /@media\s*\(max-width: 600px\),\s*\(max-height: 500px\) and \(max-width: 1000px\)/);
+});

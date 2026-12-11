@@ -47,7 +47,7 @@
   color: #f0c585;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) {
   .studio {
     display: flex;
     flex-direction: column;
