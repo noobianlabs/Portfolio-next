@@ -349,3 +349,27 @@ test('short landscape phone viewports use the visible reading fallback too', asy
   const styles = await readFile(path.join(root, 'apps/web/styles/Studio.module.css'), 'utf8');
   assert.match(styles, /@media\s*\(max-width: 600px\),\s*\(max-height: 500px\) and \(max-width: 1000px\)/);
 });
+
+test('a stalled studio keeps the covered controls out of keyboard and pointer input', async () => {
+  const css = await read('style.css');
+  assert.match(css, /#loading:not\(\[inert\]\)\s*\{\s*pointer-events:\s*auto/);
+  assert.match(css, /body:has\(#loading:not\(\[hidden\]\):not\(\[inert\]\)\)\s+:is\(\.skip,#world,header,\.views,\.intro,\.camera-tools,\.object-nav\)\s*\{\s*visibility:\s*hidden/);
+});
+
+test('the hosted directory form of the same reading route confirms readiness', async () => {
+  const { createPortfolioLoadController } = await load('portfolio-load.mjs');
+  const h = loaderHarness(createPortfolioLoadController);
+  h.controller.open(); h.ready();
+  h.navigate(h.frames[0].replace('/portfolio?', '/portfolio/?'));
+  h.controller.handleMessage(h.message());
+  assert.equal(h.controller.getState().phase, 'ready');
+  assert.equal(h.timers.size, 0);
+
+  for (const alias of ['/portfolio//', '/portfolio/index.html', '/portfolio/other']) {
+    const rejected = loaderHarness(createPortfolioLoadController);
+    rejected.controller.open(); rejected.ready();
+    rejected.navigate(rejected.frames[0].replace('/portfolio?', alias + '?'));
+    rejected.controller.handleMessage(rejected.message());
+    assert.equal(rejected.controller.getState().phase, 'loading', alias);
+  }
+});

@@ -24,7 +24,10 @@ export function createPortfolioLoadController({
       if (!document.querySelector('[data-portfolio-ready="1"]')) return false;
       const actual = new URL(document.URL);
       const expected = new URL(attemptURL);
-      return actual.origin === expected.origin && actual.pathname === expected.pathname &&
+      // The static preview redirects the reading route to its directory form.
+      const sameReadingPath = actual.pathname === expected.pathname ||
+        (expected.pathname === '/portfolio' && actual.pathname === '/portfolio/');
+      return actual.origin === expected.origin && sameReadingPath &&
         actual.searchParams.getAll('embedded').length === 1 && actual.searchParams.get('embedded') === '1' &&
         actual.searchParams.getAll('_studioAttempt').length === 1 &&
         actual.searchParams.get('_studioAttempt') === expected.searchParams.get('_studioAttempt');

@@ -59,3 +59,7 @@ header{z-index:21}
 #startup-status{display:block;line-height:1.45}
 #startup-classic{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:9px 14px;border:1px solid #a89d84;border-radius:3px;color:#eee5cc;font:14px/1.4 system-ui,sans-serif;text-underline-offset:4px}
 #startup-classic:focus-visible{outline:3px solid #f0c585;outline-offset:4px}
+
+/* Only the reading escape link should receive input through the startup overlay. */
+#loading:not([inert]) { pointer-events: auto; }
+body:has(#loading:not([hidden]):not([inert])) :is(.skip,#world,header,.views,.intro,.camera-tools,.object-nav) { visibility: hidden; }
