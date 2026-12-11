@@ -87,6 +87,14 @@
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 10%; padding: 56px var(--gutter); background: var(--paper); color: var(--ink); border-top: 1px solid var(--paper-rule); --focus: var(--rust); }
 .about .eyebrow { grid-column: 1 / -1; color: var(--muted-ink); }
 .aboutCopy p { margin: 0 0 20px; font-size: 18px; line-height: 1.75; }
+.workSample { border-top: 1px solid var(--paper-rule); margin-top: 30px; padding-top: 24px; }
+.aboutCopy .workSample .eyebrow { margin: 0 0 8px; font: 12px/1.5 monospace; color: var(--muted-ink); }
+.workSample h3 { margin: 0 0 16px; font: 400 clamp(25px, 3vw, 32px)/1.16 Georgia, serif; }
+.workSample dl { margin: 0 0 12px; font-size: 16px; line-height: 1.55; }
+.workSample dt { font-weight: 700; }
+.workSample dd { margin: 0 0 10px; }
+.sampleLinks { display: grid; justify-items: start; gap: 4px; margin: 0 0 12px; }
+.sampleLinks a { display: inline-flex; align-items: center; min-height: 44px; }
 .contact { padding: 56px var(--gutter) 64px; }
 .email { display: inline-flex; align-items: center; min-height: 44px; font: clamp(20px, 3vw, 38px)/1.4 Georgia, serif; color: var(--coral) !important; }
 .contactLinks { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px; }
@@ -184,4 +192,10 @@
     content: " (" attr(href) ")"; display: block; font-size: 8.5pt; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; word-break: break-word;
   }
   .aboutCopy :global(#extendo-work-sample) a[href^="https://"]::after { display: inline; }
+  .workSample { margin-top: 2mm; padding-top: 2mm; }
+  .workSample h3 { margin: 0 0 2mm; font-size: 11pt; }
+  .workSample dl { margin: 0; font-size: 8pt; }
+  .workSample dd { margin-bottom: 1mm; }
+  .sampleLinks { display: block; margin: 0 0 2mm; }
+  .sampleLinks a { display: block; min-height: 0; }
 }

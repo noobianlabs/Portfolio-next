@@ -194,10 +194,22 @@ export default function PortfolioReading() {
             <p>Community organizing is central to my work. It shapes what I build and what I ask of technology: can people understand it, shape it together, and put it to use on their own terms?</p>
             <p>I’ve organized with We Are STEM and <a href="#for-our-liberation" onClick={reopenCurrentHash}>For Our Liberation</a>, and contributed to community-led initiatives including the <a href="#sudanese-resistance-front" onClick={reopenCurrentHash}>Sudanese Resistance Front</a>, Awlad Al Neel, and People &gt; Profit.</p>
             <p>I studied computer science at Brooklyn College, CUNY, graduating in 2023. My experience includes data science at IBM, software engineering at CVS Health, and developer advocacy at Habibi Tech.</p>
-            <p id="extendo-work-sample">
-              <strong>Open-source work sample:</strong> Extendo lets you review an AI worker’s changes before merging and revisit the same review afterward.{' '}
-              <ExternalLink href="https://github.com/noobianlabs/extendo/pull/7">Read the Extendo pull request and demo notes</ExternalLink>.
-            </p>
+            <section id="extendo-work-sample" className={styles.workSample} aria-labelledby="extendo-work-sample-heading">
+              <p className={styles.eyebrow}>OPEN-SOURCE WORK SAMPLE</p>
+              <h3 id="extendo-work-sample-heading">Extendo: reviewing changes after a merge</h3>
+              <div className={styles.sampleLinks}>
+                <ExternalLink href="https://github.com/noobianlabs/extendo/pull/7">Read the Extendo pull request and demo notes</ExternalLink>
+                <ExternalLink href="https://github.com/noobianlabs/extendo/blob/c7ba066d585afe3c0530f69517beca6baaa69cba/packages/git/src/index.test.ts#L567-L587">Read the before-and-after test</ExternalLink>
+              </div>
+              <dl>
+                <dt>Problem</dt>
+                <dd>After an AI worker’s branch merged, the usual Git comparison could show a blank review. The code was still there, but the original difference no longer showed up.</dd>
+                <dt>Design choice</dt>
+                <dd>Extendo compares against the commit where the worker started. That keeps the review available after the merge. A conflicting merge is refused without moving the target branch.</dd>
+                <dt>Verification</dt>
+                <dd>A test uses a real Git repository and asserts the same review before and after merging. It also checks that Git’s usual comparison shows nothing after the merge.</dd>
+              </dl>
+            </section>
           </div>
         </section>
         <section id="contact" className={styles.contact} aria-labelledby="contact-heading">

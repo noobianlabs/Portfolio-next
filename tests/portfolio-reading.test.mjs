@@ -117,6 +117,7 @@ test('SSR exposes exactly the six public projects, native disclosure notes, and 
     'https://github.com/noobianlabs/Portfolio-next',
     'https://github.com/noobianlabs',
     'https://github.com/noobianlabs/extendo/pull/7',
+    'https://github.com/noobianlabs/extendo/blob/c7ba066d585afe3c0530f69517beca6baaa69cba/packages/git/src/index.test.ts#L567-L587',
     'https://chuffed.org/fundraiser/sudaneseresistancefront',
     'https://desktop-production-33b7.up.railway.app/',
   ]);
@@ -244,7 +245,7 @@ function assertDecorativeVector(anchor) {
 test('external links retain labels and destinations with font-independent decorative arrows', () => {
   const html = renderReadingPage();
   const links = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
-  assert.equal(links.length, 13);
+  assert.equal(links.length, 14);
   for (const link of links) {
     assert.match(link, /href="https:\/\/[^"]+"/);
     assert.match(link, /rel="noopener noreferrer"/);
@@ -255,7 +256,7 @@ test('external links retain labels and destinations with font-independent decora
 
 test('project links keep exact fragments and visible titles without font-dependent direction marks', () => {
   const html = renderReadingPage();
-  const links = [...html.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map(match => match[1]);
+  const links = [...html.matchAll(/<article\b[^>]*data-project-group[^>]*>[\s\S]*?<h3\b[^>]*>([\s\S]*?)<\/h3>[\s\S]*?<\/article>/g)].map(match => match[1]);
   const ids = ['habibi-tech', 'cvs-health', 'for-our-liberation', 'ibm-maximo', 'sudanese-resistance-front', 'interactive-portfolio'];
   const titles = ['Habibi Tech demos', 'CVS AI/ML prototypes', 'For Our Liberation', 'IBM Maximo', 'Sudanese Resistance Front', 'A portfolio you can inhabit'];
   assert.equal(links.length, ids.length);
@@ -292,11 +293,17 @@ test('Skip to projects has a named, natively focusable fragment target outside t
 
 test('the reader links to the public Extendo review sample without embedding media', () => {
   const html = renderReadingPage();
-  const sample = /<p id="extendo-work-sample">([\s\S]*?)<\/p>/.exec(html)?.[1];
+  const sample = /<section\b[^>]*id="extendo-work-sample"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1];
   assert.ok(sample, 'the work sample needs a stable shareable anchor');
   assert.match(sample, /Extendo/);
   assert.match(sample, /https:\/\/github\.com\/noobianlabs\/extendo\/pull\/7/);
   assert.match(sample, /Read the Extendo pull request and demo notes/);
+  assert.ok(sample.indexOf("Read the Extendo pull request and demo notes") < sample.indexOf("<dt>Problem</dt>"), "work sample sources come before the prose");
+  assert.match(sample, /<h3[^>]*id="extendo-work-sample-heading"[^>]*>Extendo: reviewing changes after a merge<\/h3>/);
+  assert.match(sample, /<dt>Problem<\/dt>[\s\S]*?<dt>Design choice<\/dt>[\s\S]*?<dt>Verification<\/dt>/);
+  assert.match(sample, /compares against the commit where the worker started/);
+  assert.match(sample, /asserts the same review before and after merging/);
+  assert.match(sample, /href="https:\/\/github\.com\/noobianlabs\/extendo\/blob\/c7ba066d585afe3c0530f69517beca6baaa69cba\/packages\/git\/src\/index\.test\.ts#L567-L587"/);
   assert.doesNotMatch(sample, /<(?:iframe|video)|akhbot|chatgpt\.site/i);
 });
 
