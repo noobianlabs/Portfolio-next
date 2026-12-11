@@ -268,3 +268,11 @@ test('each project names its source links when read outside the card', () => {
     }
   });
 });
+
+test('Skip to projects has a named, natively focusable fragment target outside the regular tab order', () => {
+  const html = renderReadingPage();
+  assert.match(html, /<a [^>]*href="#projects"[^>]*>Skip to projects<\/a>/);
+  const section = html.match(/<section\b[^>]*\bid="projects"[^>]*>/)?.[0] || '';
+  assert.match(section, /\btabindex="-1"/);
+  assert.match(section, /\baria-labelledby="projects-heading"/);
+});

@@ -114,7 +114,7 @@ export default function PortfolioReading() {
         <nav aria-label="Portfolio sections" className={styles.sectionNav}>
           <a href="#projects">01 / Projects</a><a href="#about">02 / About</a><a href="#contact">03 / Contact</a>
         </nav>
-        <section id="projects" className={styles.work} aria-labelledby="projects-heading">
+        <section id="projects" tabIndex={-1} className={styles.work} aria-labelledby="projects-heading">
           <div className={styles.sectionHeading}>
             <p className={styles.eyebrow}>01 / SELECTED WORK</p>
             <h2 id="projects-heading">From ideas<br /> to practice.</h2>
