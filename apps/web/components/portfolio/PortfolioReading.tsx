@@ -158,6 +158,10 @@ export default function PortfolioReading() {
             <p>My work connects software engineering, machine learning, and community organizing. I care about how people understand technology, shape it together, and put it to use.</p>
             <p>I studied computer science at Brooklyn College, CUNY, graduating in 2023. My experience includes data science at IBM, software engineering at CVS Health, and developer advocacy at Habibi Tech.</p>
             <p>Beyond the code, I’ve organized with We Are STEM and For Our Liberation, and contributed to community-led initiatives including the Sudanese Resistance Front, Awlad Al Neel, and People &gt; Profit.</p>
+            <p id="extendo-work-sample">
+              <strong>Open-source work sample:</strong> Extendo lets you review an AI worker’s changes before merging and revisit the same review afterward.{' '}
+              <ExternalLink href="https://github.com/noobianlabs/extendo/pull/7">Read the Extendo pull request and demo notes</ExternalLink>.
+            </p>
           </div>
         </section>
         <section id="contact" className={styles.contact} aria-labelledby="contact-heading">

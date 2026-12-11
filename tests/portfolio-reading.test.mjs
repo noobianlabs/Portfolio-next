@@ -105,6 +105,7 @@ test('SSR exposes exactly the six public projects, native disclosure notes, and 
     'https://github.com/noobianlabs/Portfolio-next/blob/main/README.md',
     'https://github.com/noobianlabs/Portfolio-next',
     'https://github.com/noobianlabs',
+    'https://github.com/noobianlabs/extendo/pull/7',
     'https://desktop-production-33b7.up.railway.app/',
   ]);
   const externalLinks = Array.from(html.matchAll(/href="(https?:[^"]+)"/g), match => match[1]);
@@ -231,7 +232,7 @@ function assertDecorativeVector(anchor) {
 test('external links retain labels and destinations with font-independent decorative arrows', () => {
   const html = renderReadingPage();
   const links = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
-  assert.equal(links.length, 17);
+  assert.equal(links.length, 18);
   for (const link of links) {
     assert.match(link, /href="https:\/\/[^"]+"/);
     assert.match(link, /rel="noopener noreferrer"/);
@@ -275,4 +276,14 @@ test('Skip to projects has a named, natively focusable fragment target outside t
   const section = html.match(/<section\b[^>]*\bid="projects"[^>]*>/)?.[0] || '';
   assert.match(section, /\btabindex="-1"/);
   assert.match(section, /\baria-labelledby="projects-heading"/);
+});
+
+test('the reader links to the public Extendo review sample without embedding media', () => {
+  const html = renderReadingPage();
+  const sample = /<p id="extendo-work-sample">([\s\S]*?)<\/p>/.exec(html)?.[1];
+  assert.ok(sample, 'the work sample needs a stable shareable anchor');
+  assert.match(sample, /Extendo/);
+  assert.match(sample, /https:\/\/github\.com\/noobianlabs\/extendo\/pull\/7/);
+  assert.match(sample, /Read the Extendo pull request and demo notes/);
+  assert.doesNotMatch(sample, /<(?:iframe|video)|akhbot|chatgpt\.site/i);
 });
