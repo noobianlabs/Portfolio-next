@@ -291,6 +291,15 @@ test('Skip to projects has a named, natively focusable fragment target outside t
   assert.match(section, /\baria-labelledby="projects-heading"/);
 });
 
+test('Selected Work links directly to the keyboard-focusable open-source sample', () => {
+  const html = renderReadingPage();
+  const selected = /<section\b[^>]*id="projects"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1] ?? '';
+  assert.match(selected, /<a\b[^>]*href="#extendo-work-sample"[^>]*>See an open-source work sample<\/a>/);
+  const sample = /<section\b[^>]*id="extendo-work-sample"[^>]*>/.exec(html)?.[0] ?? '';
+  assert.match(sample, /tabindex="-1"/);
+  assert.match(sample, /aria-labelledby="extendo-work-sample-heading"/);
+});
+
 test('the reader links to the public Extendo review sample without embedding media', () => {
   const html = renderReadingPage();
   const sample = /<section\b[^>]*id="extendo-work-sample"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1];

@@ -155,7 +155,7 @@ export default function PortfolioReading() {
           <div className={styles.sectionHeading}>
             <p className={styles.eyebrow}>01 / SELECTED WORK</p>
             <h2 id="projects-heading">From ideas<br /> to practice.</h2>
-            <p className={styles.workGuide}>Engineering, advocacy, and community work. Source links are on each card. Open the project notes for scope and contribution.</p>
+            <p className={styles.workGuide}>Engineering, advocacy, and community work. Source links are on each card. Open the project notes for scope and contribution.<br /><a href="#extendo-work-sample">See an open-source work sample</a></p>
           </div>
           <div className={styles.projects}>
             <div id="project-filters" className={styles.filters} hidden={!enhanced}>
@@ -194,7 +194,7 @@ export default function PortfolioReading() {
             <p>Community organizing is central to my work. It shapes what I build and what I ask of technology: can people understand it, shape it together, and put it to use on their own terms?</p>
             <p>I’ve organized with We Are STEM and <a href="#for-our-liberation" onClick={reopenCurrentHash}>For Our Liberation</a>, and contributed to community-led initiatives including the <a href="#sudanese-resistance-front" onClick={reopenCurrentHash}>Sudanese Resistance Front</a>, Awlad Al Neel, and People &gt; Profit.</p>
             <p>I studied computer science at Brooklyn College, CUNY, graduating in 2023. My experience includes data science at IBM, software engineering at CVS Health, and developer advocacy at Habibi Tech.</p>
-            <section id="extendo-work-sample" className={styles.workSample} aria-labelledby="extendo-work-sample-heading">
+            <section id="extendo-work-sample" tabIndex={-1} className={styles.workSample} aria-labelledby="extendo-work-sample-heading">
               <p className={styles.eyebrow}>OPEN-SOURCE WORK SAMPLE</p>
               <h3 id="extendo-work-sample-heading">Extendo: reviewing changes after a merge</h3>
               <div className={styles.sampleLinks}>

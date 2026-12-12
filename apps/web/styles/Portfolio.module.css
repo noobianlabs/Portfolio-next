@@ -53,6 +53,7 @@
 .sectionHeading { margin-bottom: 28px; }
 .sectionHeading h2 br { display: none; }
 .workGuide { max-width: 62ch; margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted-ink); }
+.workGuide a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rust); }
 .projects { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .project { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; margin: 0; padding: 28px 0; border-top: 1px solid var(--paper-rule); scroll-margin-top: 24px; }
 .project:last-child { border-bottom: 1px solid var(--muted-ink); }
