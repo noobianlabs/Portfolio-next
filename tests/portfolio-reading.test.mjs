@@ -397,3 +397,10 @@ test('About names Palaver’s food sovereignty work and links a public source', 
   assert.match(about, /href="https:\/\/www\.rhizomedc\.org\/new-events\/2026\/11\/13\/farmers-supporting-farmers-market"[^>]*>Seeds of Solidarity/);
   assert.match(about, /supporting farm workers and food sovereignty/);
 });
+
+test('paper copies spell out About source URLs without printing internal fragments', () => {
+  const css = readFileSync(new URL('../apps/web/styles/Portfolio.module.css', import.meta.url), 'utf8');
+  const print = css.slice(css.indexOf('@media print'));
+  assert.match(print, /\.aboutCopy\s*>\s*p\s+a\[href\^="https:\/\/"\]::after[^{}]*\{[^{}]*content:[^;]*attr\(href\)/);
+  assert.doesNotMatch(print, /\.aboutCopy\s*>\s*p\s+a::after/);
+});

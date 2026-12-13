@@ -189,10 +189,12 @@
   .workType a, .contactLinks a { display: block; margin: 1mm 0; }
   .footer { font-size: 8pt; }
   .workType a[href^="https://"]::after, .contactLinks a[href^="https://"]::after,
-  .aboutCopy :global(#extendo-work-sample) a[href^="https://"]::after {
+  .aboutCopy :global(#extendo-work-sample) a[href^="https://"]::after,
+  .aboutCopy > p a[href^="https://"]::after {
     content: " (" attr(href) ")"; display: block; font-size: 8.5pt; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; word-break: break-word;
   }
-  .aboutCopy :global(#extendo-work-sample) a[href^="https://"]::after { display: inline; }
+  .aboutCopy :global(#extendo-work-sample) a[href^="https://"]::after,
+  .aboutCopy > p a[href^="https://"]::after { display: inline; }
   .workSample { margin-top: 2mm; padding-top: 2mm; }
   .workSample h3 { margin: 0 0 2mm; font-size: 11pt; }
   .workSample dl { margin: 0; font-size: 8pt; }
