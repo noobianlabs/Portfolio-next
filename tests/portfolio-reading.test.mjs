@@ -120,6 +120,7 @@ test('SSR exposes exactly the six public projects, native disclosure notes, and 
     'https://github.com/noobianlabs/extendo/blob/c7ba066d585afe3c0530f69517beca6baaa69cba/packages/git/src/index.test.ts#L567-L587',
     'https://github.com/noobianlabs/extendo/blob/c7ba066d585afe3c0530f69517beca6baaa69cba/packages/git/src/index.test.ts#L458-L476',
     'https://chuffed.org/fundraiser/sudaneseresistancefront',
+    'https://www.rhizomedc.org/new-events/2026/11/13/farmers-supporting-farmers-market',
     'https://desktop-production-33b7.up.railway.app/',
   ]);
   const externalLinks = Array.from(html.matchAll(/href="(https?:[^"]+)"/g), match => match[1]);
@@ -246,7 +247,7 @@ function assertDecorativeVector(anchor) {
 test('external links retain labels and destinations with font-independent decorative arrows', () => {
   const html = renderReadingPage();
   const links = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
-  assert.equal(links.length, 15);
+  assert.equal(links.length, 16);
   for (const link of links) {
     assert.match(link, /href="https:\/\/[^"]+"/);
     assert.match(link, /rel="noopener noreferrer"/);
@@ -387,4 +388,12 @@ test('the work sample links separately to the conflicting-merge safety test', ()
   const html = renderReadingPage();
   const sample = /<section\b[^>]*id="extendo-work-sample"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1] ?? '';
   assert.match(sample, /href="https:\/\/github\.com\/noobianlabs\/extendo\/blob\/c7ba066d585afe3c0530f69517beca6baaa69cba\/packages\/git\/src\/index\.test\.ts#L458-L476"[^>]*>Read the conflicting-merge test(?:\s*<span\b|<\/a>)/);
+});
+
+test('About names Palaver’s food sovereignty work and links a public source', () => {
+  const html = renderReadingPage();
+  const about = html.slice(html.indexOf('id="about"'), html.indexOf('id="extendo-work-sample"'));
+  assert.match(about, /Palaver Collective/);
+  assert.match(about, /href="https:\/\/www\.rhizomedc\.org\/new-events\/2026\/11\/13\/farmers-supporting-farmers-market"[^>]*>Seeds of Solidarity/);
+  assert.match(about, /supporting farm workers and food sovereignty/);
 });

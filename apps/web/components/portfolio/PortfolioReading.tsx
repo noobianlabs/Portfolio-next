@@ -192,6 +192,7 @@ export default function PortfolioReading() {
           <h2 id="about-heading">Build useful things.<br />Share what you learn.</h2>
           <div className={styles.aboutCopy}>
             <p>Community organizing is central to my work. It shapes what I build and what I ask of technology: can people understand it, shape it together, and put it to use on their own terms?</p>
+            <p>I organize with Palaver Collective, including through <ExternalLink href="https://www.rhizomedc.org/new-events/2026/11/13/farmers-supporting-farmers-market">Seeds of Solidarity</ExternalLink>, a coalition effort supporting farm workers and food sovereignty.</p>
             <p>I’ve organized with We Are STEM and <a href="#for-our-liberation" onClick={reopenCurrentHash}>For Our Liberation</a>, and contributed to community-led initiatives including the <a href="#sudanese-resistance-front" onClick={reopenCurrentHash}>Sudanese Resistance Front</a>, Awlad Al Neel, and People &gt; Profit.</p>
             <p>I studied computer science at Brooklyn College, CUNY, graduating in 2023. My experience includes data science at IBM, software engineering at CVS Health, and developer advocacy at Habibi Tech.</p>
             <section id="extendo-work-sample" tabIndex={-1} className={styles.workSample} aria-labelledby="extendo-work-sample-heading">
