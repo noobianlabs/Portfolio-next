@@ -26,6 +26,9 @@ To build all the apps and packages, run the following command from the root:
 npm run build
 ```
 
+## Check the portfolio reading view
+Run `npm run test:reading` from the repository root after installing dependencies. These checks cover the reading page’s markup, navigation behavior, and source links. They do not replace a browser check for small screens or print pagination.
+
 ## Develop
 To develop at all the apps and packages, run the following command from the root:
 ```

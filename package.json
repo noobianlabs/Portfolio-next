@@ -12,6 +12,7 @@
     "start": "turbo run start",
     "start-clean": "turbo run build && turbo run start",
     "lint": "turbo run lint",
+    "test:reading": "node --test tests/*.test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,md}\""
   },
   "devDependencies": {
