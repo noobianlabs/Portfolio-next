@@ -118,6 +118,7 @@ test('SSR exposes exactly the six public projects, native disclosure notes, and 
     'https://github.com/noobianlabs',
     'https://github.com/noobianlabs/extendo/pull/7',
     'https://github.com/noobianlabs/extendo/blob/c7ba066d585afe3c0530f69517beca6baaa69cba/packages/git/src/index.test.ts#L567-L587',
+    'https://github.com/noobianlabs/extendo/blob/c7ba066d585afe3c0530f69517beca6baaa69cba/packages/git/src/index.test.ts#L458-L476',
     'https://chuffed.org/fundraiser/sudaneseresistancefront',
     'https://desktop-production-33b7.up.railway.app/',
   ]);
@@ -245,7 +246,7 @@ function assertDecorativeVector(anchor) {
 test('external links retain labels and destinations with font-independent decorative arrows', () => {
   const html = renderReadingPage();
   const links = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
-  assert.equal(links.length, 14);
+  assert.equal(links.length, 15);
   for (const link of links) {
     assert.match(link, /href="https:\/\/[^"]+"/);
     assert.match(link, /rel="noopener noreferrer"/);
@@ -380,4 +381,10 @@ test('initial fragment repair only moves a reader at the old destination or not 
   assert.match(ui, /initialReadingAnchor\(window\.location\.hash, navigation\?\.type\)/);
   assert.match(ui, /if \(!entry \|\| window\.location\.hash !== entry\.hash\) return/);
   assert.match(ui, /if \(initialAnchor\.current === entry\) initialAnchor\.current = null/);
+});
+
+test('the work sample links separately to the conflicting-merge safety test', () => {
+  const html = renderReadingPage();
+  const sample = /<section\b[^>]*id="extendo-work-sample"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1] ?? '';
+  assert.match(sample, /href="https:\/\/github\.com\/noobianlabs\/extendo\/blob\/c7ba066d585afe3c0530f69517beca6baaa69cba\/packages\/git\/src\/index\.test\.ts#L458-L476"[^>]*>Read the conflicting-merge test(?:\s*<span\b|<\/a>)/);
 });

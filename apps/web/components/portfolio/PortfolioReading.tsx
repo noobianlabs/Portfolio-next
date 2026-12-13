@@ -200,6 +200,7 @@ export default function PortfolioReading() {
               <div className={styles.sampleLinks}>
                 <ExternalLink href="https://github.com/noobianlabs/extendo/pull/7">Read the Extendo pull request and demo notes</ExternalLink>
                 <ExternalLink href="https://github.com/noobianlabs/extendo/blob/c7ba066d585afe3c0530f69517beca6baaa69cba/packages/git/src/index.test.ts#L567-L587">Read the before-and-after test</ExternalLink>
+                <ExternalLink href="https://github.com/noobianlabs/extendo/blob/c7ba066d585afe3c0530f69517beca6baaa69cba/packages/git/src/index.test.ts#L458-L476">Read the conflicting-merge test</ExternalLink>
               </div>
               <dl>
                 <dt>Problem</dt>
