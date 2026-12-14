@@ -78,8 +78,8 @@
       "contact": "Contact"
     },
     "download_cv": {
-      "title": "Opzoek naar mijn CV?",
-      "instruction": "Klik hier om hem te downloaden!",
+      "title": "Gearchiveerd cv",
+      "instruction": "Download de gearchiveerde pdf",
       "download_link": "/cv/Abdullah_Saleh_resume.pdf"
     }
   },

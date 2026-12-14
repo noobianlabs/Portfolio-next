@@ -80,8 +80,8 @@
       "contact": "Contact"
     },
     "download_cv": {
-      "title": "Looking for my resume?",
-      "instruction": "Click here to download it!",
+      "title": "Archived résumé",
+      "instruction": "Download the archived PDF",
       "download_link": "/cv/Abdullah_Saleh_resume.pdf"
     }
   },
