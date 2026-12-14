@@ -82,7 +82,7 @@ function ShowUserMessage(props: { onClick: () => void }) {
         <div className={styles['user-message-container']}>
           <h1>Portfolio of Abdullah Saleh</h1>
           {smallWindow && <p className={styles['warning']}>WARNING: This portfolio is best experienced on a desktop, laptop or a tablet computer</p>}
-          <p>If you&apos;re interested, you can download my CV from <a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">here</a>.</p>
+          <p><a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">Download my archived résumé</a>.</p>
 
           <p>
             <span className={styles['continue-text']}>Click continue to begin</span>
@@ -127,7 +127,7 @@ function DisplayWebGLError() {
         <p>WebGL 2 is required to run the interactive scene.</p>
         <p><a href="/portfolio">Read my portfolio without WebGL</a>.</p>
         <p>Please enable it or switch to a browser that supports WebGL 2</p>
-        <p>Or if you want to download my CV, you can do so from <a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">here</a>.</p>
+        <p><a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">Download my archived résumé</a>.</p>
       </div>
     </div>
   );
@@ -139,7 +139,7 @@ function DisplaySceneLoadError() {
       <OperatingSystemStats />
       <div className={styles['error-container']} role="alert">
         <h3>The interactive scene couldn&apos;t load.</h3>
-        <p>You can <a href="/portfolio">read my portfolio</a> or <a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">download my CV</a>.</p>
+        <p>You can <a href="/portfolio">read my portfolio</a> or <a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">download my archived résumé</a>.</p>
       </div>
     </div>
   );
@@ -166,7 +166,7 @@ function DisplayLoadingFooter() {
     <>
       <br />
       <div>
-        <p>Loading taking a while? Take a sneak peak at my <a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">resume</a>.</p>
+        <p>Loading taking a while? <a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">Download my archived résumé</a>.</p>
       </div>
     </>
   );

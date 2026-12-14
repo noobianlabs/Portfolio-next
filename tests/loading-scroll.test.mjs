@@ -36,7 +36,7 @@ test('pending panel retains identity, reading escape and trailing resume destina
   const markup = html();
   assert.match(markup, /Abdullah Saleh/);
   assert.match(markup, /<a href="\/portfolio">Read my portfolio instead<\/a>/);
-  assert.match(markup, /<a href="\/assets\/cv\/Abdullah_Saleh_resume\.pdf" target="_blank">resume<\/a>/);
+  assert.match(markup, /<a href="\/assets\/cv\/Abdullah_Saleh_resume\.pdf" target="_blank">Download my archived résumé<\/a>/);
   assert.ok(markup.indexOf('Loading monitor') < markup.indexOf('Loading taking a while?'));
 });
 test('pending panel allows vertical scrolling instead of clipping its resource and resume content', () => {

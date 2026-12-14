@@ -23,7 +23,7 @@ test('small-window intro preserves identity, warning, CV and Continue content', 
   const markup = html(true);
   assert.match(markup, /<h1>Portfolio of Abdullah Saleh<\/h1>/);
   assert.match(markup, /WARNING: This portfolio is best experienced on a desktop, laptop or a tablet computer/);
-  assert.match(markup, /<a href="\/assets\/cv\/Abdullah_Saleh_resume\.pdf" target="_blank">here<\/a>/);
+  assert.match(markup, /<a href="\/assets\/cv\/Abdullah_Saleh_resume\.pdf" target="_blank">Download my archived résumé<\/a>/);
   assert.match(markup, /Click continue to begin/);
   assert.match(markup, /<button>Continue<\/button>/);
 });

@@ -51,7 +51,7 @@ export function NoScriptWarning() {
 
       <p>JavaScript is required for the interactive experience.</p>
       <p><a href="/portfolio">Read my portfolio without JavaScript</a>.</p>
-      <p>If you&apos;re interested in my resume, you can download my CV from <a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">here</a>.</p>
+      <p><a href="/assets/cv/Abdullah_Saleh_resume.pdf" target="_blank">Download my archived résumé</a>.</p>
     </noscript>
   );
 }
