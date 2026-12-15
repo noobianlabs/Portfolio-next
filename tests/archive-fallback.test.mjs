@@ -14,3 +14,9 @@ for (const [path, expected] of [
     for (const name of names) assert.match(name, /archived r[eé]sum[eé]/i);
   });
 }
+
+test('the archived résumé fallback serves a tracked PDF, not a placeholder', () => {
+  const file = readFileSync(new URL('../apps/web/public/assets/cv/Abdullah_Saleh_resume.pdf', import.meta.url));
+  assert.match(file.subarray(0, 16).toString('ascii'), /^%PDF-\d\.\d/);
+  assert.match(file.subarray(-64).toString('ascii'), /%%EOF\s*$/);
+});
