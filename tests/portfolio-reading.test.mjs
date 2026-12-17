@@ -404,3 +404,13 @@ test('paper copies spell out About source URLs without printing internal fragmen
   assert.match(print, /\.aboutCopy\s*>\s*p\s+a\[href\^="https:\/\/"\]::after[^{}]*\{[^{}]*content:[^;]*attr\(href\)/);
   assert.doesNotMatch(print, /\.aboutCopy\s*>\s*p\s+a::after/);
 });
+
+test('every internal reader jump has exactly one server-rendered destination', () => {
+  const html = renderReadingPage();
+  const jumps = new Set(Array.from(html.matchAll(/<a\b[^>]*\shref="#([^"]+)"/g), match => match[1]));
+  const ids = Array.from(html.matchAll(/<[^>]+\sid="([^"]+)"/g), match => match[1]);
+  assert.ok(jumps.size > 0, 'the reader exposes internal jump links');
+  for (const fragment of jumps) {
+    assert.equal(ids.filter(id => id === fragment).length, 1, `jump #${fragment} needs exactly one target`);
+  }
+});
