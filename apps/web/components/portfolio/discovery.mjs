@@ -80,7 +80,7 @@ export function mountPortfolioBridge({ page, window }) {
 // Do not rewrite Back/Forward restoration, reloaded scroll, or project notes.
 export function initialReadingAnchor(hash, navigationType) {
   if (navigationType !== 'navigate') return null
-  return hash === '#about' || hash === '#extendo-work-sample' ? hash.slice(1) : null
+  return ['#about', '#extendo-work-sample', '#contact'].includes(hash) ? hash.slice(1) : null
 }
 export function shouldRealignReadingAnchor(current, previousDestination, destination) {
   if (![current, previousDestination, destination].every(Number.isFinite)) return false

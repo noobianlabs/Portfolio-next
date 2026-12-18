@@ -364,10 +364,11 @@ test('native section links do not start a smooth scroll toward the pre-hydration
   assert.match(ui, /scrollIntoView\(\{ behavior: window\.matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches \? 'auto' : 'smooth'/);
 });
 
-test('initial fragment repair applies only to fresh About or work-sample links', () => {
+test('initial fragment repair applies only to fresh About, work-sample, or Contact links', () => {
   assert.equal(behavior.initialReadingAnchor('#about', 'navigate'), 'about');
   assert.equal(behavior.initialReadingAnchor('#extendo-work-sample', 'navigate'), 'extendo-work-sample');
-  for (const [hash, mode] of [['#about', 'back_forward'], ['#about', 'reload'], ['#about', undefined], ['#projects', 'navigate'], ['#for-our-liberation', 'navigate'], ['', 'navigate']]) {
+  assert.equal(behavior.initialReadingAnchor('#contact', 'navigate'), 'contact');
+  for (const [hash, mode] of [['#contact', 'back_forward'], ['#contact', 'reload'], ['#about', 'back_forward'], ['#about', 'reload'], ['#about', undefined], ['#projects', 'navigate'], ['#for-our-liberation', 'navigate'], ['', 'navigate']]) {
     assert.equal(behavior.initialReadingAnchor(hash, mode), null);
   }
 });
